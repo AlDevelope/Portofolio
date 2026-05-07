@@ -22,7 +22,7 @@ function SectionHeader({ title, subtitle }: { title: string, subtitle?: string }
             y: { duration: 0.8, ease: [0.33, 1, 0.68, 1] },
             textShadow: { duration: 4, repeat: Infinity, ease: "easeInOut" }
           }}
-          className="font-cormorant text-6xl md:text-8xl text-ice font-light tracking-tighter"
+          className="font-cormorant text-5xl md:text-8xl text-ice font-light tracking-tighter"
         >
           {title}
         </motion.h2>
@@ -95,18 +95,19 @@ export default function About() {
   };
 
   return (
-    <section id="about" className="py-32 px-6 md:px-16 max-w-7xl mx-auto w-full">
+    <section id="about" className="py-20 md:py-32 px-6 md:px-16 max-w-7xl mx-auto w-full">
       <SectionHeader title="01. About" subtitle="The Architect Behind the Code" />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-16 items-start mt-16">
         
         {/* Left: Portrait with 3D Tilt */}
-        <div className="md:col-span-12 lg:col-span-5 relative group min-h-[500px] flex items-center justify-center">
+        <div className="md:col-span-12 lg:col-span-5 relative group min-h-[400px] md:min-h-[500px] flex items-center justify-center">
           {/* Main 3D Container with high perspective */}
-          <div className="relative w-full aspect-[4/5] perspective-1200">
+          <div className="relative w-full max-w-[400px] lg:max-w-none aspect-[4/5] perspective-1200">
             <motion.div 
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
+              whileTap={{ scale: 0.98 }}
               style={{
                 rotateX,
                 rotateY,
@@ -118,11 +119,11 @@ export default function About() {
               <motion.div
                 style={{
                   transform: "translateZ(-100px)",
-                  background: "radial-gradient(circle at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%)",
+                  background: "radial-gradient(circle at center, rgba(212, 175, 55, 0.15) 0%, transparent 70%)",
                   x: useTransform(mouseXSpring, [-0.5, 0.5], ["-40px", "40px"]),
                   y: useTransform(mouseYSpring, [-0.5, 0.5], ["-40px", "40px"]),
                 }}
-                className="absolute -inset-20 blur-[120px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none"
+                className="absolute -inset-10 md:-inset-20 blur-[80px] md:blur-[120px] opacity-20 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none"
               />
 
               {/* THE CARD BODY */}
@@ -229,8 +230,8 @@ export default function About() {
               With a deep appreciation for minimalist luxury and functional design, I don&apos;t just write code—I craft digital experiences that transcend the ordinary. Every project is an opportunity to solve complex problems with elegant solutions.
             </p>
             
-            <blockquote className="border-l-2 border-gold pl-6 py-2 my-12">
-              <p className="font-cormorant italic text-3xl md:text-4xl text-ice">
+            <blockquote className="border-l-2 border-gold pl-6 py-2 my-8 md:my-12">
+              <p className="font-cormorant italic text-2xl md:text-4xl text-ice">
                 &quot;Simplicity is the ultimate sophistication.&quot;
               </p>
             </blockquote>

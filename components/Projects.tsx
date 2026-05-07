@@ -85,7 +85,7 @@ function ProjectCard({ project, index, skewX }: { project: any, index: number, s
       viewport={{ once: false, margin: "-5%" }}
       style={{ skewX }}
       transition={{ duration: 0.8, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="shrink-0 w-[300px] md:w-[380px] h-[450px] md:h-[520px] rounded-sm perspective-2000 group cursor-pointer mr-12 md:mr-24"
+      className="shrink-0 w-[280px] sm:w-[320px] md:w-[380px] h-[420px] sm:h-[480px] md:h-[520px] rounded-sm perspective-2000 group cursor-pointer mr-10 md:mr-24"
     >
       <motion.div
         animate={{ rotateX, rotateY }}
@@ -188,7 +188,7 @@ export default function Projects() {
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: false }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="font-cormorant text-6xl md:text-8xl text-ice font-light tracking-tighter"
+              className="font-cormorant text-5xl md:text-8xl text-ice font-light tracking-tighter"
             >
               03. Selected Work
             </motion.h2>

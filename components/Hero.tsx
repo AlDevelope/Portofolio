@@ -91,7 +91,7 @@ export default function Hero() {
   }, [titles.length]);
 
   return (
-    <section className="relative min-h-screen w-full px-10 md:px-[60px] pt-[120px] pb-10 overflow-hidden">
+    <section className="relative min-h-screen w-full px-6 md:px-[60px] pt-[100px] md:pt-[120px] pb-10 overflow-hidden">
       {/* 3D Floating Geometric Shape */}
       <div className="absolute right-[100px] top-[150px] w-full max-w-[200px] aspect-square pointer-events-none perspective-1000 hidden md:block">
         <motion.div 
@@ -118,15 +118,16 @@ export default function Hero() {
             </motion.p>
           </div>
 
-          <h1 className="font-cormorant font-light text-[80px] md:text-[100px] leading-[0.85] text-ice mb-6">
+          <h1 className="font-cormorant font-light text-[52px] sm:text-[72px] md:text-[100px] leading-[0.9] md:leading-[0.85] text-ice mb-8">
             <AnimatedText text="Full Stack" />
             <br />
             <span className="text-gold"><AnimatedText text="Developer" /></span>
           </h1>
 
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{ once: false, margin: "-10%" }}
             transition={{ delay: 1.2, duration: 0.8 }}
             className="flex-1"
           >
@@ -152,7 +153,7 @@ export default function Hero() {
           <div className="flex gap-6 mt-10">
             <div className="flex flex-col">
               <p className="font-mono text-[10px] uppercase tracking-widest text-ice/60 mb-3">Featured Project</p>
-              <div className="bg-[#121212] border-[0.5px] border-gold/30 rounded px-6 py-6 shadow-[20px_20px_60px_rgba(0,0,0,0.5)] transform hover:rotate-0 transition-transform duration-500 perspective-1000 relative group overflow-hidden max-w-md" style={{ transform: 'perspective(1000px) rotateX(2deg) rotateY(-5deg)' }}>
+              <div className="bg-[#121212] border-[0.5px] border-gold/30 rounded px-6 py-6 shadow-[20px_20px_60px_rgba(0,0,0,0.5)] transform transition-transform duration-500 perspective-1000 relative group overflow-hidden max-w-md" style={{ transform: 'perspective(1000px) rotateX(1deg) rotateY(-2deg)' }}>
                 {/* Highlight */}
                 <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                 <p className="font-mono text-gold text-[10px] tracking-[0.1em] uppercase">#01 — NEXACOMMERCE</p>
@@ -218,9 +219,9 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="mt-12 md:mt-auto">
-            <p className="font-mono text-gold text-[10px] tracking-[0.1em] uppercase mb-3">{`// READY TO BUILD?`}</p>
-            <h2 className="font-cormorant font-light text-[32px] text-ice leading-[1.1]">
+          <div className="mt-12 md:mt-auto pt-10 border-t border-gold/10 md:border-none">
+            <p className="font-mono text-gold text-[10px] tracking-[0.1em] uppercase mb-4">{`// READY TO BUILD?`}</p>
+            <h2 className="font-cormorant font-light text-[28px] md:text-[32px] text-ice leading-[1.2]">
               Let&apos;s craft something<br/>remarkable together.
             </h2>
             <p className="font-mono text-[14px] text-ice mt-4">almasjinan.almas@gmail.com</p>
