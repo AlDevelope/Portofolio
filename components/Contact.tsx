@@ -10,8 +10,8 @@ export default function Contact() {
   const [submitResult, setSubmitResult] = useState<{ success: boolean; message: string } | null>(null);
   
   const email = "almasjinan.almas@gmail.com";
-  // GANTI INI dengan Access Key dari web3forms.com
-  const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE"; 
+  // Menggunakan key dari screenshot user: 58f80475-b3c4-447d-a29c-a5b091ffac6d
+  const WEB3FORMS_ACCESS_KEY = "58f80475-b3c4-447d-a29c-a5b091ffac6d"; 
 
   const handleCopy = () => {
     navigator.clipboard.writeText(email);
@@ -25,6 +25,11 @@ export default function Contact() {
     setSubmitResult(null);
 
     const formData = new FormData(e.currentTarget);
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setSubmitResult({ success: false, message: "Konfigurasi API Key belum lengkap (NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY)." });
+      setIsSubmitting(false);
+      return;
+    }
     formData.append("access_key", WEB3FORMS_ACCESS_KEY);
 
     try {

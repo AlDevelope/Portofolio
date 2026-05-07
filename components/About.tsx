@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
-import { motion, useInView } from 'motion/react';
+import { useRef, useState } from 'react';
+import { motion, useInView, useMotionValue, useSpring, useTransform } from 'motion/react';
 import Image from 'next/image';
 import CountUp from './CountUp';
 
@@ -55,51 +55,114 @@ export default function About() {
     { value: 3, suffix: '', label: 'OS Libs' },
   ];
 
+  // 3D Tilt Logic
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const mouseXSpring = useSpring(x, { stiffness: 150, damping: 20 });
+  const mouseYSpring = useSpring(y, { stiffness: 150, damping: 20 });
+
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["15deg", "-15deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-15deg", "15deg"]);
+
+  // Glare effect logic
+  const glareOpacity = useTransform(
+    [mouseXSpring, mouseYSpring],
+    ([xVal, yVal]) => {
+      const distance = Math.sqrt((xVal as number) ** 2 + (yVal as number) ** 2);
+      return Math.min(distance * 0.8, 0.4);
+    }
+  );
+
+  const glareX = useTransform(mouseXSpring, [-0.5, 0.5], ["0%", "100%"]);
+  const glareY = useTransform(mouseYSpring, [-0.5, 0.5], ["0%", "100%"]);
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = event.clientX - rect.left;
+    const mouseY = event.clientY - rect.top;
+    const xPct = mouseX / width - 0.5;
+    const yPct = mouseY / height - 0.5;
+    x.set(xPct);
+    y.set(yPct);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
   return (
     <section id="about" className="py-32 px-6 md:px-16 max-w-7xl mx-auto w-full">
       <SectionHeader title="01. About" subtitle="The Architect Behind the Code" />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-16 items-start mt-16">
         
-        {/* Left: Portrait Placeholder */}
-        <div className="md:col-span-5 relative">
+        {/* Left: Portrait with 3D Tilt */}
+        <div className="md:col-span-5 relative perspective-1000">
           <motion.div 
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            style={{
+              rotateX,
+              rotateY,
+              transformStyle: "preserve-3d",
+            }}
             initial={{ opacity: 0, scale: 0.9, filter: 'blur(10px)' }}
             whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: false, margin: "-10%" }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="aspect-[4/5] bg-[#111] relative border border-gold/10 overflow-hidden group"
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="aspect-[4/5] bg-[#0c0c0c] relative border border-gold/20 overflow-hidden group cursor-none"
           >
-            <div className="absolute inset-0 noise-bg opacity-30 mix-blend-overlay" />
-            {/* Corner accents */}
-            <div className="absolute top-4 left-4 w-8 h-8 border-t border-l border-gold/50" />
-            <div className="absolute bottom-4 right-4 w-8 h-8 border-b border-r border-gold/50" />
-            
-            {/* 
-              Untuk menggunakan foto asli:
-              1. Simpan foto di /public/images/profile.jpg
-              2. Hapus <div> placeholder di bawah
-              3. Gunakan komponen <Image /> dari next/image
-            */}
-            {/* <Image 
-              src="/images/profile.jpg" 
-              alt="Almas Jinan" 
-              fill 
-              className="object-cover"
-              priority
-            /> */}
-            
-           <Image 
-              src="/images/profile.jpeg" 
-              alt="Almas Jinan" 
-              fill 
-              className="object-cover"
-              priority
+            {/* Base noise with slight depth */}
+            <div 
+              style={{ transform: "translateZ(20px)" }}
+              className="absolute inset-0 noise-bg opacity-20 mix-blend-overlay" 
             />
             
-            {/* Hover shine */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
+            {/* Corner accents - High depth */}
+            <div style={{ transform: "translateZ(120px)" }} className="absolute top-6 left-6 w-10 h-10 border-t-2 border-l-2 border-gold/60" />
+            <div style={{ transform: "translateZ(120px)" }} className="absolute bottom-6 right-6 w-10 h-10 border-b-2 border-r-2 border-gold/60" />
+            
+            {/* Portrait Indicator / Placeholder */}
+            <div style={{ transform: "translateZ(60px)" }} className="absolute inset-0 flex items-center justify-center">
+              <div className="text-center">
+                <span className="font-cormorant text-3xl text-gold/40 italic block">Almas Jinan</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold/20 mt-2 block italic">Lead Architect</span>
+              </div>
+            </div>
+            
+            {/* Depth Overlay */}
+            <div style={{ transform: "translateZ(40px)" }} className="absolute inset-0 bg-gradient-to-tr from-black/60 via-transparent to-transparent pointer-events-none" />
+
+            {/* Dynamic Glare Effect - Darker shade for white backgrounds */}
+            <motion.div
+              style={{
+                background: "radial-gradient(circle at center, rgba(0, 0, 0, 0.3) 0%, transparent 80%)",
+                left: glareX,
+                top: glareY,
+                opacity: glareOpacity,
+                transform: "translateZ(150px) translate(-50%, -50%)",
+              }}
+              className="absolute w-[200%] h-[200%] pointer-events-none"
+            />
+
+            {/* Subtle light streak that fast-animates on hover */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-[100%] transition-transform duration-1000 pointer-events-none" />
           </motion.div>
+
+          {/* Floating Shadow - Negative Depth (Darker) */}
+          <motion.div 
+            style={{
+              rotateX,
+              rotateY,
+              x: useTransform(mouseXSpring, [-0.5, 0.5], ["30px", "-30px"]),
+              y: useTransform(mouseYSpring, [-0.5, 0.5], ["30px", "-30px"]),
+            }}
+            className="absolute -inset-10 bg-black/60 -z-10 blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          />
         </div>
 
         {/* Right: Text & Stats */}
