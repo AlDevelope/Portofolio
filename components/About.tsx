@@ -101,72 +101,118 @@ export default function About() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-16 items-start mt-16">
         
         {/* Left: Portrait with 3D Tilt */}
-        <div className="md:col-span-5 relative perspective-1000">
-          <motion.div 
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{
-              rotateX,
-              rotateY,
-              transformStyle: "preserve-3d",
-            }}
-            initial={{ opacity: 0, scale: 0.9, filter: 'blur(10px)' }}
-            whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-            viewport={{ once: false, margin: "-10%" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="aspect-[4/5] bg-[#0c0c0c] relative border border-gold/20 overflow-hidden group cursor-none"
-          >
-            {/* Base noise with slight depth */}
-            <div 
-              style={{ transform: "translateZ(20px)" }}
-              className="absolute inset-0 noise-bg opacity-20 mix-blend-overlay" 
-            />
-            
-            {/* Corner accents - High depth */}
-            <div style={{ transform: "translateZ(120px)" }} className="absolute top-6 left-6 w-10 h-10 border-t-2 border-l-2 border-gold/60" />
-            <div style={{ transform: "translateZ(120px)" }} className="absolute bottom-6 right-6 w-10 h-10 border-b-2 border-r-2 border-gold/60" />
-            
-            {/* Portrait Indicator / Placeholder */}
-            <div style={{ transform: "translateZ(60px)" }} className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center">
-                <span className="font-cormorant text-3xl text-gold/40 italic block">Almas Jinan</span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold/20 mt-2 block italic">Lead Architect</span>
-              </div>
-            </div>
-            
-            {/* Depth Overlay */}
-            <div style={{ transform: "translateZ(40px)" }} className="absolute inset-0 bg-gradient-to-tr from-black/60 via-transparent to-transparent pointer-events-none" />
-
-            {/* Dynamic Glare Effect - Darker shade for white backgrounds */}
-            <motion.div
+        <div className="md:col-span-12 lg:col-span-5 relative group min-h-[500px] flex items-center justify-center">
+          {/* Main 3D Container with high perspective */}
+          <div className="relative w-full aspect-[4/5] perspective-1200">
+            <motion.div 
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
               style={{
-                background: "radial-gradient(circle at center, rgba(0, 0, 0, 0.3) 0%, transparent 80%)",
-                left: glareX,
-                top: glareY,
-                opacity: glareOpacity,
-                transform: "translateZ(150px) translate(-50%, -50%)",
+                rotateX,
+                rotateY,
+                transformStyle: "preserve-3d",
               }}
-              className="absolute w-[200%] h-[200%] pointer-events-none"
-            />
+              className="relative w-full h-full cursor-none"
+            >
+              {/* BACKGLOW: Luxurious gold light pulse behind the card */}
+              <motion.div
+                style={{
+                  transform: "translateZ(-100px)",
+                  background: "radial-gradient(circle at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%)",
+                  x: useTransform(mouseXSpring, [-0.5, 0.5], ["-40px", "40px"]),
+                  y: useTransform(mouseYSpring, [-0.5, 0.5], ["-40px", "40px"]),
+                }}
+                className="absolute -inset-20 blur-[120px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none"
+              />
 
-            {/* Subtle light streak that fast-animates on hover */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-[100%] transition-transform duration-1000 pointer-events-none" />
-          </motion.div>
+              {/* THE CARD BODY */}
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.9, y: 50 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute inset-0 bg-[#0c0c0c] border border-gold/20 overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)]"
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                {/* 1. Base Layer: Noise & Deep Vignette */}
+                <div 
+                  style={{ transform: "translateZ(20px)" }}
+                  className="absolute inset-0 noise-bg opacity-40 mix-blend-overlay pointer-events-none" 
+                />
+                
+                {/* 1.5 Image Layer - Full frame, no internal border */}
+                <div 
+                  style={{ transform: "translateZ(40px)" }}
+                  className="absolute inset-0 overflow-hidden"
+                >
+                  <Image 
+                    src="/images/profile.jpeg" 
+                    alt="Almas Jinan" 
+                    fill 
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
 
-          {/* Floating Shadow - Negative Depth (Darker) */}
-          <motion.div 
-            style={{
-              rotateX,
-              rotateY,
-              x: useTransform(mouseXSpring, [-0.5, 0.5], ["30px", "-30px"]),
-              y: useTransform(mouseYSpring, [-0.5, 0.5], ["30px", "-30px"]),
-            }}
-            className="absolute -inset-10 bg-black/60 -z-10 blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          />
+                <div 
+                  style={{ transform: "translateZ(50px)" }}
+                  className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60 pointer-events-none"
+                />
+
+                {/* 3. Top Layer: Floating Accents & Corners only (No Text) */}
+                <div style={{ transform: "translateZ(140px)" }} className="absolute top-8 left-8 w-12 h-12 border-t border-l border-gold/50" />
+                <div style={{ transform: "translateZ(140px)" }} className="absolute bottom-8 right-8 w-12 h-12 border-b border-r border-gold/50" />
+                
+                {/* 4. Glass Effect Layer */}
+                <div 
+                  style={{ transform: "translateZ(160px)" }}
+                  className="absolute inset-0 border-[0.5px] border-white/5 pointer-events-none m-4 bg-white/[0.01] backdrop-blur-[0.5px]"
+                />
+
+                {/* 5. Dynamic Glare Effect */}
+                <motion.div
+                  style={{
+                    background: "radial-gradient(circle at center, rgba(255,255,255,0.12) 0%, transparent 80%)",
+                    left: glareX,
+                    top: glareY,
+                    opacity: glareOpacity,
+                    transform: "translateZ(200px) translate(-50%, -50%)",
+                  }}
+                  className="absolute w-[180%] h-[180%] pointer-events-none mix-blend-soft-light"
+                />
+
+                {/* Animated Shine Streak */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1500 ease-in-out pointer-events-none" />
+              </motion.div>
+
+              {/* EXTREME DEPTH: Outer floating border */}
+              <motion.div
+                style={{
+                  rotateX,
+                  rotateY,
+                  transform: "translateZ(120px)",
+                  transformStyle: "preserve-3d",
+                }}
+                className="absolute inset-0 border border-gold/30 pointer-events-none scale-[1.08] transition-all duration-300 group-hover:scale-[1.12]"
+              />
+
+              {/* Dynamic Moving Shadow */}
+              <motion.div 
+                style={{
+                  rotateX,
+                  rotateY,
+                  x: useTransform(mouseXSpring, [-0.5, 0.5], ["50px", "-50px"]),
+                  y: useTransform(mouseYSpring, [-0.5, 0.5], ["50px", "-50px"]),
+                  transform: "translateZ(-80px)",
+                }}
+                className="absolute inset-12 bg-black/90 blur-3xl -z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+              />
+            </motion.div>
+          </div>
         </div>
 
         {/* Right: Text & Stats */}
-        <div className="md:col-span-7 flex flex-col justify-center">
+        <div className="md:col-span-12 lg:col-span-7 flex flex-col justify-center">
           <motion.div 
             initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
             whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
